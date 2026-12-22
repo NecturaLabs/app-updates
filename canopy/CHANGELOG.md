@@ -3,6 +3,213 @@
 The notes of every Canopy build, newest first. Only the current builds keep a release; this file
 keeps the notes of the ones that were removed.
 
+<!-- release: canopy-build-2625 2026-12-22T09:17:06Z -->
+## Canopy build 2625 (22 December 2026)
+
+### Security
+
+- Scrub successful Git notification bodies.
+
+### Added
+
+- Choose how Status and Changes group counts.
+- Show comment counts in request lists.
+- Preview local PNG and JPEG changes.
+- Let repositories pin a validated hosting remote.
+- Preview the local commit range from History.
+- Browse owned GitHub repositories from Welcome.
+- Apply number formatting to more repository totals.
+- Group commit and file totals.
+- Group detail summary totals.
+- Add a minimap for loaded commits.
+- Confirm drag-and-drop merges and rebases.
+- Split repository settings into pages.
+- Start a checkout bisect from Canopy.
+- Mark checkout candidates and show the result.
+- Reset to the starting checkout.
+- Choose the first good commit in History.
+- Follow the next candidate in History.
+- Show recorded marks in History.
+- Show Git’s remaining steps in the banner.
+- Make bisect actions bindable.
+- Show missing Git tools and install guides.
+- Animate repository activity rows.
+- Follow system contrast and support 200% zoom.
+- Clear individual keyboard shortcuts.
+- Give label names stable fallback colours.
+- Render colours supplied by the forge.
+- Focus the first changed line from the palette.
+- Make diff line focus remappable.
+- Colour the code of a conflict by language.
+- Open repositories in the reftable and SHA-256 formats.
+- Keep buttons, fields, cards and dividers from fading into the background.
+
+### Fixed
+
+- Fail when the update feed token is missing.
+- Show Autostash for the operation Git does not configure.
+- Explain why disabled controls are unavailable.
+- Check for Git without blocking the first window.
+- Explain Git signing and line-ending differences.
+- Show transfer progress from Git LFS.
+- Follow bounded pages in request details.
+- Distinguish defaults and label pre-release builds.
+- Keep hosting actions bound to their original project.
+- Use the Settings names for whitespace modes.
+- Require a first commit before publishing.
+- Make the sidebar resizable from the keyboard.
+- Preserve Canopy preferences when applying recommended Git settings.
+- Restore cached author pictures while provider lookups are paused.
+- Keep headings and list items distinct in request previews.
+- Avoid false boolean errors for valid Git setting values.
+- Leave Ctrl+Space out of the default command palette shortcuts.
+- Sweep stale avatar staging in the current Canopy cache.
+- Keep git-flow Finish errors in the dialog.
+- Leave macOS app switching to the system.
+- Offer Git LFS installation help on request.
+- Show the checked-out commit during git bisect.
+- Avoid blaming the key when SSH sign-in stops.
+- Normalize Custom theme values on load and import.
+- Stop promising reflog recovery before branch deletion.
+- Count missed refreshes in the stress report.
+- Preserve keyboard focus during scrolling.
+- Keep local preferences when number format is unknown.
+- Retain offscreen focus when commits move.
+- Preserve files during recovery and purge.
+- Keep confirmation on its original worktree.
+- Hide the previous file while another loads.
+- Explain missing trees in treeless clones.
+- Preserve unrelated files during Windows upgrades.
+- Respect the effective global excludes file.
+- Show when a submodule commit is unchanged.
+- Offer guides for missing SSH and signing tools.
+- Support new notify error kinds.
+- Simplify the first-commit guard.
+- Omit Markdown heading markers from request rows.
+- Mark unavailable detail lists incomplete.
+- Format filtered request counts.
+- Start missing-program notices with a capital letter.
+- Say how to download a treeless clone's missing history.
+- Download a treeless clone's missing history for Blame.
+- Tidy the GitHub repository browser.
+- Give repository pages their own icons.
+- Keep the minimap's selected-commit mark visible.
+- Name the repository, not its path, in merge dialogs.
+- Show the reviewed commits as list rows.
+- Keep the repository-row reveal check lint-clean after combining #361 and #371.
+- Batch blob downloads in blobless clones too.
+- Say how to review commits during a bisect.
+- Read the waiting state from refs, keep Git's reset reason, refuse a later good commit.
+- Understand older Git's missing-object message and ignored-pattern warnings.
+- Keep a commit review through a background fetch; reveal the first bad commit only when loaded.
+- Show whole characters and the full subject in the commit review list.
+- Stop search results relaying out every frame.
+- Leave Review commits after this off the checked-out commit's menu.
+- Keep global rows' ids as they were.
+- Offer Show in History for the first bad commit only when it is loaded.
+- Keep a commit review through a background fetch.
+- Stop search results laying out again every frame.
+- Report missing history across locales and avoid repeat reads.
+- Stop logging absent optional refs as failures.
+- Check numeric literals inside const functions.
+- Count the rows shown in search.
+- Restore focus after pointer-opened overlays.
+- Show missing Git before offering identity setup.
+- Ignore stale identity results after Git recovers.
+- Borrow overlay response for focus handling.
+- Keep the scrollbar thumb clear of the divider.
+- Let long lines scroll in side-by-side diffs.
+- Keep fetch advice for remote bases.
+- Load the next page during a background refresh.
+- Preserve custom GitLab HTTPS ports.
+- Show the newly selected request header.
+- Keep graph lanes joined during motion.
+- Redact recognized credentials in Git diagnostics.
+- Keep split gutters fixed during horizontal scroll.
+- Distinguish an installed update from the running build.
+- Keep manual checks on the pending restart state.
+- Explain when to restart after update recovery.
+- Keep missing-tool notices from repeating after restart.
+- Clarify picture lookup pauses and add avatar fixtures.
+- Wait for matching patch options.
+- Push only the selected remote.
+- Use the configured upstream in branch menus.
+- Explain disabled reset and Git buttons.
+- Keep compact previews visible.
+- Format repeat counts like other counts.
+- Stop dialog reads when Git LFS is missing.
+- Show keyboard focus on selectable lines.
+- Keep Pull strategy discoverable in More.
+- Hide decorative resolver glyphs from screen readers.
+- Leave mixed macOS system chords alone.
+- Name each Canopy shortcut button.
+- Open Git review in its originating repository.
+- Show every difference from a repository Git notice.
+- Distinguish reftable creation from opening.
+- Say the new remote must be an empty repository.
+- Look for Git LFS again when programs are checked.
+- Read a settings file or folder that is a link.
+- Name the branch when a drag is confirmed.
+- Show commit subjects that begin with Basic or Bearer.
+- Colour the labels in a GitLab merge request's details.
+- Load the patterns and locks once git-lfs is installed.
+- Add a remote to the repository its form was opened for.
+- Keep the text of a new request that was not created.
+- Name no repository when several miss the same tool.
+- Hide credentials in failed downloads and in any header spelling.
+- Show links and submodules named like images as text.
+- Keep an unsent request's text through a new sign-in.
+- Merge or rebase by dragging a branch open in another worktree.
+- Save through a linked settings file.
+- Ask for locks only while the dialog is open.
+- Cover the last header spellings, linked settings and request drafts.
+- Keep the page clear of the dialog's rounded corners.
+- Fit small windows and turn off request actions while signed out.
+- Correct what the review of the merged changes found.
+- Open a fork's own page when creating a request from it.
+- List your GitHub repositories with any GitHub CLI.
+- Keep settings when their old or new folder is linked or the disk has no hard links.
+- Merge the branch, not a tag of the same name, from the branch menu.
+- Keep merges, commits and conflicts usable in small windows and at 200% zoom.
+- Offer the sign-in command when a host refuses the token.
+- Use the merged component library.
+- Have the watcher and Discard follow git's own excludes file.
+- Reach every button in small windows, and never commit from the status bar.
+- Line up the code above and below a conflict.
+- Show each conflict as part of the file.
+- Word merges from a base as git does.
+- Treat an empty core.excludesFile as no global file.
+- Compare submodules by git's own excludes file.
+- Tell git's system file from what it includes.
+- Show no line counts for binary and Git LFS files.
+- Show every line of a conflict whole.
+- A fetch follows each remote's tagOpt.
+- Keep the keyboard on an option the arrows change.
+- Group the number of folded lines in a conflict.
+- Group the number of conflicts left.
+- Keep a conflict's border whole beside a cut-off line.
+- Refuse images that take over 256 MiB to decode.
+- Fetch the tags of a remote with an equals sign in its name.
+- Colour every version of a conflict after the text before it.
+- Group the digits of more counts and keep a notice's count whole.
+- Read stopped operations and signatures in the new formats.
+- Keep the merge and its conflicts when staging or unstaging everything.
+- Stage a file only once its conflicts are resolved, and keep text written by hand.
+- Bring the message back when Amend is turned off, and give History more room.
+- Keep hand-written conflict text per conflict, and cover unusual files and dialogs.
+- Say that discarding an untracked file deletes it, and ask before unstaging a merge.
+- Stop an empty cherry-pick or revert from getting stuck.
+
+### Changed
+
+- Bump rust-toolchain from 1.100.0 to 1.100.1.
+- Update url to clear the security advisory.
+- Update serde_json to clear security advisories.
+- Bump the cargo group across 1 directory with 6 updates.
+- Bump the cargo group with 3 updates.
+- Report headless UI frame budgets.
+- Read Windows' high contrast setting from the registry.
+
 <!-- release: canopy-build-1996 2026-11-21T01:11:48Z -->
 ## Canopy build 1996 (21 November 2026)
 
