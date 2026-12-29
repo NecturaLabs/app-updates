@@ -14,6 +14,7 @@ carries only a `User-Agent`; nothing about the user is sent.
 | Folder | App | Source |
 |---|---|---|
 | [`canopy/`](canopy/) | Canopy, a Linux-first Git client | `NecturaLabs/Canopy` |
+| [`jarvis/`](jarvis/) | Jarvis, a coding agent for the terminal | `NecturaLabs/Jarvis` |
 
 ## Structure
 
@@ -21,11 +22,11 @@ carries only a `User-Agent`; nothing about the user is sent.
 <app>/
   latest.json   # newest stable build (required)
   beta.json     # newest beta build (optional; apps read it only when the user opts in)
-  install.sh    # one-line installer for Linux and macOS (Canopy)
-  install.ps1   # one-line installer for Windows (Canopy)
+  install.sh    # one-line installer for Linux and macOS
+  install.ps1   # one-line installer for Windows
 ```
 
-The installers are copied from the app's `packaging/` folder by each stable release; a beta
+Each stable release brings its app's installers along; a beta
 build never replaces them. An installer and the manifests it reads must agree on the version
 format: the installers of Canopy builds read build numbers, the older ones read semantic versions,
 so the first numbered release commits the new installers together with its manifest.
@@ -51,7 +52,7 @@ so the first numbered release commits the new installers together with its manif
 
 | Field | Required | Meaning |
 |---|---|---|
-| `version` | yes | The build number: `git rev-list --count` of the build's commit on `main`, an integer without a leading zero (`412`). Builds are ordered by this number alone. A semantic version (`0.2.1-beta.1`), as releases made before builds were numbered carry, is accepted and is older than every build |
+| `version` | yes | The build number: `git rev-list --count` of the build's commit on the app's release branch, an integer without a leading zero (`412`). Builds are ordered by this number alone. A semantic version (`0.2.1-beta.1`), as releases made before builds were numbered carry, is accepted and is older than every build |
 | `notes` | no | Markdown shown in the app's "What's new" dialog |
 | `pub_date` | no | RFC 3339 release time |
 | `release_page` | no | Page with the full notes and every download |
@@ -64,8 +65,8 @@ A platform missing from `platforms` sends users of that platform to `release_pag
 
 Releases are published by each app's release workflow, never by hand: it creates the
 `<app>-build-<number>` release here with the builds and their `SHA256SUMS`, then commits the
-updated manifest (`latest.json`, or `beta.json` for a beta build). Canopy's workflow
-(`NecturaLabs/Canopy/.github/workflows/release.yml`) authenticates with the `APP_UPDATES_TOKEN`
+updated manifest (`latest.json`, or `beta.json` for a beta build). The workflows
+(`release.yml` of Canopy, `release-client.yml` of Jarvis) authenticate with the `APP_UPDATES_TOKEN`
 secret, a fine-grained token with Contents: read and write on this repository only.
 
 A channel never moves backwards: the workflow leaves a manifest that already names a higher build
