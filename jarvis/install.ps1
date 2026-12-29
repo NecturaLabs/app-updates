@@ -1,4 +1,4 @@
-# Installs the Jarvis client b5532.
+# Installs the Jarvis client b5557.
 & {
     $ErrorActionPreference = 'Stop'
     # Windows PowerShell draws a bar that makes a download many times slower.
@@ -9,7 +9,7 @@
         default { throw 'Not installed: Jarvis needs Windows on x64.' }
     }
     $hashes = @{
-        'x86_64-pc-windows-msvc' = 'ab69d98ad46642ebe344e3c6fca11c5693a303532d3ede7128baa7964c607500'
+        'x86_64-pc-windows-msvc' = '40970ee206758dc3188df930082e4842767d0f1f35fe769d61dcc6de4cf7e0c3'
     }
     $expected = $hashes[$target]
     $bin = Join-Path $env:LOCALAPPDATA 'Programs\Jarvis\bin'
@@ -62,7 +62,7 @@
         } else {
             Write-Output 'Downloading Jarvis...'
             try {
-                Invoke-WebRequest -MaximumRedirection 3 -UseBasicParsing -Uri "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5532/jarvis-$target.exe" -OutFile $tmp
+                Invoke-WebRequest -MaximumRedirection 3 -UseBasicParsing -Uri "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5557/jarvis-$target.exe" -OutFile $tmp
             } catch {
                 $why = $_.Exception
                 if ($why.PSObject.Properties['Response'] -and $why.Response) {
@@ -82,7 +82,7 @@
             $pending = @($expected)
             if ($old) {
                 try { $was = ((& $dest --version) -split ' ')[1] } catch { $was = 'another build' }
-                $said = "Updated Jarvis from $was to $build. A Jarvis that is open keeps the old build until you close it."
+                $said = "Updated Jarvis from $was to $build. A Jarvis that is open keeps the old one until you close it."
                 $pending = @($old, $expected)
             }
             Set-Content -LiteralPath $tempReceipt -Value $pending -Encoding Ascii

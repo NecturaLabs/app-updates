@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs the Jarvis client b5532. With `--guide`, on a Mac, the one with the Guide.
+# Installs the Jarvis client b5557. With `--guide`, on a Mac, the one with the Guide.
 # Everything is in functions, called on the last line: a script that arrives cut does nothing.
 set -eu
 
@@ -39,8 +39,9 @@ find_target() {
   esac
   expected=
   case "${target}" in
-    x86_64-unknown-linux-musl) expected=1252dc9190a91665eaba0f42479d0c452928296fa050bcb1f09bedad0654fe29 ;;
-    aarch64-apple-darwin) expected=e7dc89678fbdb2184c8a65c937d6f7ba331d2abb82bb5d11091164c3ee9eb893 ;;
+    x86_64-unknown-linux-musl) expected=c5fffef015c1f0581ae079543be1ec44ce801e9afb281fce052ba1a5326721b0 ;;
+    aarch64-apple-darwin) expected=b44d151bd73c9d579bec0fd66713b2c242b18f100fb7f9bf8af9c7396618ebc1 ;;
+    aarch64-apple-darwin-guide) expected=6de0aade8394e532c368ce0ff8e06a2b0715ac90e7b1f9f84ab726c26ed7bbb8 ;;
     *) ;;
   esac
   [ -n "${expected}" ] || fail 'this build of Jarvis has no Guide.'
@@ -110,7 +111,7 @@ place() {
   fi
   work=$(mktemp -d "${bin}/.jarvis.XXXXXXXX" 2>/dev/null) || fail "nothing can be written in ${bin}."
   echo 'Downloading Jarvis...'
-  download "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5532/jarvis-${target}" "${work}/jarvis"
+  download "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5557/jarvis-${target}" "${work}/jarvis"
   [ "$(digest "${work}/jarvis")" = "${expected}" ] ||
     fail 'the download is damaged or not the file that belongs here. Run the command again.'
   chmod 700 "${work}/jarvis"
@@ -125,7 +126,13 @@ place() {
   said="Installed Jarvis ${build}."
   if [ -n "${old}" ]; then
     was=$("${dest}" --version 2>/dev/null | cut -d ' ' -f 2) || was=
-    said="Updated Jarvis from ${was:-another build} to ${build}. A Jarvis that is open keeps the old build until you close it."
+    # With the Guide or without it, one build has two programs.
+    if [ "${was}" = "${build}" ]; then
+      said="Replaced the program of Jarvis ${build}."
+    else
+      said="Updated Jarvis from ${was:-another build} to ${build}."
+    fi
+    said="${said} A Jarvis that is open keeps the old one until you close it."
     # It starts its own program again for a preview, and finds it here. A later start deletes this.
     if [ "$(uname -s)" = Linux ]; then
       ln "${dest}" "${bin}/.jarvis-previous-${old}" 2>/dev/null || true
