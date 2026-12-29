@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs the Jarvis client b5557. With `--guide`, on a Mac, the one with the Guide.
+# Installs the Jarvis client b5568. With `--guide`, on a Mac, the one with the Guide.
 # Everything is in functions, called on the last line: a script that arrives cut does nothing.
 set -eu
 
@@ -39,9 +39,9 @@ find_target() {
   esac
   expected=
   case "${target}" in
-    x86_64-unknown-linux-musl) expected=c5fffef015c1f0581ae079543be1ec44ce801e9afb281fce052ba1a5326721b0 ;;
-    aarch64-apple-darwin) expected=b44d151bd73c9d579bec0fd66713b2c242b18f100fb7f9bf8af9c7396618ebc1 ;;
-    aarch64-apple-darwin-guide) expected=6de0aade8394e532c368ce0ff8e06a2b0715ac90e7b1f9f84ab726c26ed7bbb8 ;;
+    x86_64-unknown-linux-musl) expected=b992ae89cee79e746fdd734fd22c13c714575f3439a60be22affff07f2f7b073 ;;
+    aarch64-apple-darwin) expected=f75315b4d5a923ed4f435eba741ba632c42d6ee6bd9fc18b0bb5d740fa243d24 ;;
+    aarch64-apple-darwin-guide) expected=dcbe9b30aba0c8547debce149c9535c93d803501193a0a8194b6add1c5f64dae ;;
     *) ;;
   esac
   [ -n "${expected}" ] || fail 'this build of Jarvis has no Guide.'
@@ -111,7 +111,7 @@ place() {
   fi
   work=$(mktemp -d "${bin}/.jarvis.XXXXXXXX" 2>/dev/null) || fail "nothing can be written in ${bin}."
   echo 'Downloading Jarvis...'
-  download "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5557/jarvis-${target}" "${work}/jarvis"
+  download "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5568/jarvis-${target}" "${work}/jarvis"
   [ "$(digest "${work}/jarvis")" = "${expected}" ] ||
     fail 'the download is damaged or not the file that belongs here. Run the command again.'
   chmod 700 "${work}/jarvis"
