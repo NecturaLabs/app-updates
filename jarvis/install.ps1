@@ -1,4 +1,4 @@
-# Installs the Jarvis client b5568.
+# Installs the Jarvis client b5648.
 & {
     $ErrorActionPreference = 'Stop'
     # Windows PowerShell draws a bar that makes a download many times slower.
@@ -9,7 +9,7 @@
         default { throw 'Not installed: Jarvis needs Windows on x64.' }
     }
     $hashes = @{
-        'x86_64-pc-windows-msvc' = '99bd20513489e43da3575c4f638e57220b8064a0ec74a46a9928492a0fc7cc67'
+        'x86_64-pc-windows-msvc' = 'fbdf260b125fb2b4f21e49aade4df4d60e3ab7976364593c17b2890d56bc5ad0'
     }
     $expected = $hashes[$target]
     $bin = Join-Path $env:LOCALAPPDATA 'Programs\Jarvis\bin'
@@ -62,7 +62,7 @@
         } else {
             Write-Output 'Downloading Jarvis...'
             try {
-                Invoke-WebRequest -MaximumRedirection 3 -UseBasicParsing -Uri "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5568/jarvis-$target.exe" -OutFile $tmp
+                Invoke-WebRequest -MaximumRedirection 3 -UseBasicParsing -Uri "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5648/jarvis-$target.exe" -OutFile $tmp
             } catch {
                 $why = $_.Exception
                 if ($why.PSObject.Properties['Response'] -and $why.Response) {
