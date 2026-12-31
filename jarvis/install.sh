@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs the Jarvis client b5648. With `--guide`, on a Mac, the one with the Guide.
+# Installs the Jarvis client b5783. With `--guide`, on a Mac, the one with the Guide.
 # Everything is in functions, called on the last line: a script that arrives cut does nothing.
 set -eu
 
@@ -39,8 +39,9 @@ find_target() {
   esac
   expected=
   case "${target}" in
-    x86_64-unknown-linux-musl) expected=3d749e232ecbac1c5af4e0104d8a2cc863a59e2ca4ae3f6dbc470f2aed0c9a79 ;;
-    aarch64-apple-darwin) expected=c06dceafbd52ff507f985699d1c20661c06887a27c02ccb13b126f09f974d7ee ;;
+    x86_64-unknown-linux-musl) expected=764dcb340079dc529c2846c59f3e8e8665ec58c22381f2e203ec419a308984c0 ;;
+    aarch64-apple-darwin) expected=51938b00e15a8db5037ea74988477b95cd526a1a278670d9dc0a7359e19faca4 ;;
+    aarch64-apple-darwin-guide) expected=51c6cf4527105334558f966201c4920af031e115959e1886160fc48dbdb9b272 ;;
     *) ;;
   esac
   [ -n "${expected}" ] || fail 'this build of Jarvis has no Guide.'
@@ -110,7 +111,7 @@ place() {
   fi
   work=$(mktemp -d "${bin}/.jarvis.XXXXXXXX" 2>/dev/null) || fail "nothing can be written in ${bin}."
   echo 'Downloading Jarvis...'
-  download "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5648/jarvis-${target}" "${work}/jarvis"
+  download "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5783/jarvis-${target}" "${work}/jarvis"
   [ "$(digest "${work}/jarvis")" = "${expected}" ] ||
     fail 'the download is damaged or not the file that belongs here. Run the command again.'
   chmod 700 "${work}/jarvis"

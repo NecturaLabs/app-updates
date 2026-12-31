@@ -1,19 +1,23 @@
 {
-  "version": "5648",
-  "pub_date": "2026-12-30T01:15:48Z",
-  "release_page": "https://github.com/NecturaLabs/app-updates/releases/tag/jarvis-build-5648",
+  "version": "5783",
+  "pub_date": "2026-12-31T09:18:14Z",
+  "release_page": "https://github.com/NecturaLabs/app-updates/releases/tag/jarvis-build-5783",
   "platforms": {
     "linux-x86_64": {
-      "url": "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5648/jarvis-x86_64-unknown-linux-musl",
-      "sha256": "3d749e232ecbac1c5af4e0104d8a2cc863a59e2ca4ae3f6dbc470f2aed0c9a79"
+      "url": "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5783/jarvis-x86_64-unknown-linux-musl",
+      "sha256": "764dcb340079dc529c2846c59f3e8e8665ec58c22381f2e203ec419a308984c0"
     },
     "windows-x86_64": {
-      "url": "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5648/jarvis-x86_64-pc-windows-msvc.exe",
-      "sha256": "fbdf260b125fb2b4f21e49aade4df4d60e3ab7976364593c17b2890d56bc5ad0"
+      "url": "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5783/jarvis-x86_64-pc-windows-msvc.exe",
+      "sha256": "95786458d782c6b06fee30a4da30dcc790eff1509c48fb4a676bed43e370947c"
     },
     "darwin-aarch64": {
-      "url": "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5648/jarvis-aarch64-apple-darwin",
-      "sha256": "c06dceafbd52ff507f985699d1c20661c06887a27c02ccb13b126f09f974d7ee"
+      "url": "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5783/jarvis-aarch64-apple-darwin",
+      "sha256": "51938b00e15a8db5037ea74988477b95cd526a1a278670d9dc0a7359e19faca4"
+    },
+    "darwin-aarch64_guide": {
+      "url": "https://github.com/NecturaLabs/app-updates/releases/download/jarvis-build-5783/jarvis-aarch64-apple-darwin-guide",
+      "sha256": "51c6cf4527105334558f966201c4920af031e115959e1886160fc48dbdb9b272"
     }
   }
 }
